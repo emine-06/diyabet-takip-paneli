@@ -1,0 +1,144 @@
+body {
+    /* 🖼️ RESMİ TAM EKRAN KAPLAYAN VE KARARTAN AYAR */
+    background-image: linear-gradient(rgba(15, 20, 28, 0.88), rgba(15, 20, 28, 0.88)), url('/static/arka-plan.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #0f141c;
+    
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 💻 SOL DİKEY MENÜ */
+.sidebar {
+    width: 80px;
+    background: rgba(22, 29, 42, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    border-right: 1px solid rgba(36, 47, 68, 0.5);
+}
+
+.logo { font-size: 28px; margin-bottom: 40px; }
+nav { display: flex; flex-direction: column; gap: 30px; width: 100%; text-align: center; }
+.nav-item { font-size: 12px; color: #a0aec0; cursor: pointer; padding: 10px 0; transition: 0.2s; }
+.nav-item.active { color: #00e5ff; border-left: 3px solid #00e5ff; background: rgba(0, 229, 255, 0.05); }
+
+/* SAĞ TARAF */
+.dashboard {
+    flex: 1;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+header h2 {
+    color: #00e5ff;
+    margin-top: 0;
+    font-size: 22px;
+    border-bottom: 1px solid rgba(36, 47, 68, 0.5);
+    padding-bottom: 15px;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.input-section, .result-section, .table-section, .chart-box {
+    background: rgba(22, 29, 42, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(36, 47, 68, 0.5);
+}
+
+.input-group { margin-bottom: 12px; }
+.input-group label { display: block; margin-bottom: 6px; color: #a0aec0; font-size: 13px; }
+.input-group input {
+    width: 100%; padding: 10px; background: #0f141c; border: 1px solid #242f44;
+    border-radius: 6px; color: white; font-size: 14px; box-sizing: border-box;
+}
+
+button {
+    width: 100%; padding: 12px; background: #00e5ff; border: none;
+    color: #0f141c; font-weight: bold; font-size: 15px; border-radius: 6px;
+    cursor: pointer; transition: 0.3s; margin-top: 10px;
+}
+button:hover { background: #00b2cc; }
+
+.risk-container { display: flex; justify-content: center; align-items: center; padding: 15px 0; }
+#risk-value { font-size: 56px; font-weight: bold; color: #00e5ff; text-align: center; }
+#risk-text { text-align: center; color: #ffcc00; font-weight: 600; margin-top: 5px; font-size: 14px; }
+
+/* 📊 KİBAR GRAFİK VE BMI ALANI */
+.chart-box { 
+    max-height: 260px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.chart-box canvas {
+    max-height: 180px !important; 
+    width: 100% !important;
+}
+
+.chart-box h3, .table-section h3 { margin-top: 0; color: #a0aec0; font-size: 14px; margin-bottom: 12px; }
+
+/* 🧮 BMI ALANI YAN YANA GİRİŞLER */
+.bmi-inputs { display: flex; gap: 15px; margin-bottom: 5px; }
+.bmi-inputs .input-group { flex: 1; }
+
+/* 📋 TABLO */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid rgba(36, 47, 68, 0.3); font-size: 13px; text-align: left; }
+th { color: #00e5ff; }
+
+/* 🚨 SİREN VE ÜÇGEN TABELA */
+.siren-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 9999; justify-content: center; align-items: center;
+}
+.police-siren-animation { display: flex !important; animation: siren-flash 0.3s infinite alternate; }
+@keyframes siren-flash {
+    0% { background-color: rgba(255, 0, 0, 0.9); }
+    100% { background-color: rgba(20, 0, 0, 0.95); }
+}
+.siren-content { text-align: center; color: white; }
+.warning-triangle {
+    width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent;
+    border-bottom: 120px solid #ffcc00; position: relative; margin: 0 auto 30px auto; animation: shake 0.15s infinite; 
+}
+.triangle-exclamation { position: absolute; top: 35px; left: -10px; font-size: 55px; font-weight: 900; color: #000000; }
+.hidden-warning { display: none; }
+.yellow-alert-box { display: block !important; background: #ffcc00; color: black; padding: 8px; border-radius: 5px; margin-top: 15px; text-align: center; font-weight: bold; }
+
+/* ⏳ BÖLÜM GEÇİŞLERİ */
+.content-section { flex: 1; display: block; }
+.content-section.hidden { display: none !important; }
+.flex-charts { display: flex; flex-direction: column; gap: 20px; }
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    100% { transform: translate(-1px, -1px) rotate(-1deg); }
+}
+
+/* 📱 MOBİL UYUMLULUK */
+@media (max-width: 1024px) {
+    .app-container { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; justify-content: space-around; padding: 10px 0; border-right: none; border-bottom: 1px solid #242f44; }
+    .logo { display: none; }
+    nav { flex-direction: row; justify-content: space-around; }
+    .main-content { flex-direction: column; }
+}

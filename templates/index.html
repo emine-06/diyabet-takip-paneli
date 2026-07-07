@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diyabet Risk Tahmini & Canlı Takip Paneli</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="siren-modal" class="siren-overlay">
+        <div class="siren-content">
+            <div class="warning-triangle"><span class="triangle-exclamation">!</span></div>
+            <h1 id="siren-message">DİKKAT: YÜKSEK RİSK!</h1>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">🧬</div>
+            <nav>
+                <div id="btn-panel" class="nav-item active" onclick="sayfaDegistir('panel')">📊 Panel</div>
+                <div id="btn-girisler" class="nav-item" onclick="sayfaDegistir('girisler')">📥 Girişler</div>
+                <div id="btn-grafikler" class="nav-item" onclick="sayfaDegistir('grafikler')">📈 Grafikler</div>
+            </nav>
+        </aside>
+
+        <main class="dashboard">
+            <header>
+                <h2>DİYABET RİSK TAHMİNİ & CANLI TAKİP PANELİ</h2>
+            </header>
+
+            <div class="main-content">
+                <div id="section-girisler" class="content-section">
+                    <div class="input-section">
+                        <h3>Kullanıcı Veri Girişleri</h3>
+                        <div class="input-group"><label>Glukoz (mg/dL)</label><input type="number" id="glucose" value="70"></div>
+                        <div class="input-group"><label>BMI (Vücut Kitle Endeksi)</label><input type="number" step="0.1" id="bmi" value="18.5"></div>
+                        <div class="input-group"><label>Yaş</label><input type="number" id="age" value="20"></div>
+                        <div class="input-group"><label>Tansiyon</label><input type="number" id="blood_pressure" value="60"></div>
+                        <div class="input-group"><label>İnsülin Düzeyi</label><input type="number" id="insulin" value="0"></div>
+                        <button onclick="tahminYap()">Takip Et</button>
+                    </div>
+
+                    <div class="table-section" style="margin-top: 20px;">
+                        <h3>SON GÜNLÜK ÖLÇÜMLER</h3>
+                        <table>
+                            <thead>
+                                <tr><th>Saat</th><th>Glukoz</th><th>Tanım</th><th>İnsülin</th></tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr id="no-data-row"><td colspan="4" style="text-align: center; color: #a0aec0;">Henüz ölçüm yapılmadı.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="section-risk" class="content-section">
+                    <div class="result-section">
+                        <h3>MEVCUT RİSK DURUMU</h3>
+                        <div class="risk-container">
+                            <div class="risk-gauge">
+                                <div id="risk-value">-%</div>
+                                <div id="risk-text">Düşük Risk</div>
+                                <div id="yellow-warning-icon" class="hidden-warning">⚠️ Orta Risk Uyarısı!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="section-grafikler" class="content-section flex-charts">
+                    <div class="chart-box">
+                        <h3>ANLIK ŞEKER TAKİBİ GRAFİĞİ</h3>
+                        <canvas id="sekerChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-box bmi-calculator-box">
+                        <h3>VÜCUT KİTLE ENDEKSİ (BMI) HESAPLA</h3>
+                        <div class="bmi-inputs">
+                            <div class="input-group"><label>Boy (Örn: 175 cm)</label><input type="number" id="bmi-boy" placeholder="175"></div>
+                            <div class="input-group"><label>Kilo (Örn: 70 kg)</label><input type="number" id="bmi-kilo" placeholder="70"></div>
+                        </div>
+                        <button onclick="bmiHesapla()" style="background: #ffcc00; color: #0f141c;">Endeks Hesapla</button>
+                        <div id="bmi-result-text" style="margin-top: 15px; text-align: center; color: #a0aec0; font-weight: bold;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
